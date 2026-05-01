@@ -67,7 +67,7 @@ export const getIndexHeader = (reading: string): string => {
   return 'その他';
 };
 
-/** 五十音図の「あ・か・さ…」の列頭だけ。いうえお・きく…・その他などは false */
+/** 五十音表の列頭「あ・か・さ…」のみ true（左アクセント用） */
 const MAIN_GOJUON_COLUMN_HEADERS = new Set([
   'あ', 'か', 'さ', 'た', 'な', 'は', 'ま', 'や', 'ら', 'わ', 'ん', 'を',
 ]);
