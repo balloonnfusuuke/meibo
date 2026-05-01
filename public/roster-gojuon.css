@@ -1,0 +1,59 @@
+/**
+ * 五十音見出し: sub＝従来に近い帯 / main＝あ・か・さ…の本柱だけ差別化
+ *
+ * モノクロ印刷の想定:
+ * - 「背景グラフィックあり」: 明度差（main の方が一段濃い灰）で区別
+ * - 「背景なし」: 色は出ないので、main だけ左枠 6px・sub は全体 1px の線幅差で区別
+ * - print-color-adjust: exact で、前者のとき背景が消えにくくする
+ */
+
+/* い・う・き…・その他・英字など */
+div.roster-gojuon-sub {
+  box-sizing: border-box !important;
+  border: 1px solid #94a3b8 !important;
+  background-color: #e2e8f0 !important;
+  color: #1e293b !important;
+  font-weight: 800 !important;
+  padding-left: 8px !important;
+  padding-right: 8px !important;
+  -webkit-print-color-adjust: exact !important;
+  print-color-adjust: exact !important;
+}
+
+/* あ・か・さ…本柱（画面は色相、印刷は下の @media でモノクロ最適化） */
+div.roster-gojuon-main {
+  box-sizing: border-box !important;
+  border: 1px solid #818cf8 !important;
+  border-left: 4px solid #4f46e5 !important;
+  background-color: #e0e7ff !important;
+  color: #1e1b4b !important;
+  font-weight: 800 !important;
+  padding-left: 10px !important;
+  padding-right: 8px !important;
+  letter-spacing: 0.06em !important;
+  -webkit-print-color-adjust: exact !important;
+  print-color-adjust: exact !important;
+}
+
+@media print {
+  /* sub: 薄い灰＋細い黒枠（名簿行のストライプより少しだけ濃い帯） */
+  div.roster-gojuon-sub {
+    border: 1px solid #000 !important;
+    background-color: #eceef2 !important;
+    color: #000 !important;
+  }
+
+  /*
+   * main: (1) 背景あり印刷 → sub より明らかに濃い灰
+   *       (2) 背景なし印刷 → 左 6px の黒線だけでも本柱と分かる
+   */
+  div.roster-gojuon-main {
+    border: 1px solid #000 !important;
+    border-left: 6px solid #000 !important;
+    background-color: #b6b6c0 !important;
+    color: #000 !important;
+    letter-spacing: 0.06em !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+}
